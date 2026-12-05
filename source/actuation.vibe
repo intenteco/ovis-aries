@@ -1,0 +1,43 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// Ovis aries Linnaeus, 1758 (Domestic Sheep (Pasture Merino-Cross)) — Ground/Perch IK, Locomotion, Grazing/Foraging & Tiny-LLM Observation Bridge
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, terrain_slope_x: f64, sex_morph_index: f64, age_days: f64) {
+    let scale = clamp(0.18 + 0.82 * clamp(age_days / 730.0, 0.0, 1.0), 0.18, 1.05);
+    return {
+        foot_contact_y: terrain_y,
+        pelvis_pitch_rad: clamp(terrain_slope_x * 0.45, -0.35, 0.35),
+        ssm1_sex_dimorphism_pc0: (sex_morph_index - 0.5) * 0.8,
+        developmental_scale: scale
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, foraging_active: f64, vocalizing: f64) {
+    let two_pi = 6.283185307179586;
+    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.45 * time_s);
+    let stride = clamp(speed_ms / 3.5, 0.0, 1.0) * math.sin(two_pi * 2.1 * time_s);
+    return {
+        morph_respiratory_ribcage_expansion: breath * 0.35,
+        morph_fleeced_to_shorn: clamp(foraging_active, 0.0, 1.0),
+        morph_vocal_gular_call: clamp(vocalizing, 0.0, 1.0),
+        limb_stride_swing_rad: stride * 0.55
+    };
+}
+
+pure fn summarize_observation(satiety_01: f64, hydration_01: f64, social_flock_count: f64) {
+    return {
+        taxon_iri: "https://ecopunk.org/entity/taxa/ovis-aries",
+        domestication_status: "domesticated_livestock",
+        satiety_01: satiety_01,
+        hydration_01: hydration_01,
+        social_flock_count: social_flock_count
+    };
+}
+
+let sample = on_tick(1.2, 0.8, 1.0, 0.0);

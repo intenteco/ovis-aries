@@ -1,0 +1,75 @@
+---
+"@context":
+  "@vocab": "https://qualiadb.org/schema/q42#"
+  ecopunk: "https://ecopunk.org/ontology/biosphere#"
+  dwc: "http://rs.tdwg.org/dwc/terms/"
+  uberon: "http://purl.obolibrary.org/obo/UBERON_"
+  dct: "http://purl.org/dc/terms/"
+"@id": "https://ecopunk.org/entity/taxa/ovis-aries"
+"@type":
+  - "HypermediaAssetManifest"
+  - "SpeciesEmbodiment"
+  - "ecopunk:TaxonEmbodiment"
+schema_version: "yaml-ld-q42/v2"
+name: "ovis-aries"
+slug: "ovis-aries"
+title: "Ovis aries Linnaeus, 1758 (Domestic Sheep (Pasture Merino-Cross))"
+did: "did:q42:taxon:ovis_aries"
+domain: "biosphere"
+domestication_status: "domesticated_livestock"
+progenitor_taxon: "Ovis gmelini (Asiatic Mouflon)"
+epistemic_zone: "empirical"
+embodiment_mode: "holographic_10d_v2"
+fiction: false
+quality_profile: "production16"
+export_ai_tools: true
+dct:creator: "Timothy Charles Holborn"
+dct:license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+biodiversity_identifiers:
+  scientific_name: "Ovis aries Linnaeus, 1758"
+  family: "Bovidae"
+  order: "Artiodactyla"
+  afd_concept_iri: "https://bie.ala.org.au/search?q=Ovis+aries"
+  gbif_usage_key: 2441110
+  ala_occurrence_count: 0
+dimensions_si:
+  height_m: 0.86
+  body_length_m: 1.28
+  body_width_m: 0.48
+  adult_mass_kg: 68.0
+  body_temperature_c: 39.1
+  basal_metabolic_rate_w: 74.0
+twin_family_manifest:
+  sex_morphs: ["FemaleEwe", "MaleRam", "CastratedWether"]
+  lifecycle_stages:
+    - stage: "SeedOrSpore"
+      age_days: 0.0
+      scale: 0.08
+    - stage: "Juvenile"
+      age_days: 60.0
+      scale: 0.48
+    - stage: "Adult"
+      age_days: 730.0
+      scale: 1.00
+    - stage: "Senescent"
+      age_days: 3285.0
+      scale: 0.96
+    - stage: "Deceased"
+      age_days: 4000.0
+      scale: 0.92
+  procedural_seed_cohorts: [101, 202, 303, 404]
+representation_profiles:
+  - id: "film"
+    resource: "dist/ovis-aries-pbr.10d"
+  - id: "open_world_game"
+    resource: "dist/lods/lod0.10d"
+  - id: "cartoon"
+    resource: "dist/lods/lod1.10d"
+multiscale_strata:
+  L0_Continuum: "substrate_contact_and_burrow_or_pasture_horizon_m64"
+  L1_RigidArticulated: "skl2_axial_appendicular_dqs_biomechanical_rig"
+  L2_SoftBodyFluid: "respiratory_pelage_and_foraging_soft_tissue_mrp1"
+  L3_MolecularChemical: "keratin_collagen_atp_metabolic_energetics"
+  L4_CellularBiological: "myocyte_sarcomere_and_mechanoreceptor_afferents"
+  L5_EcologicalGeomorphic: "trophic_grazing_seed_dispersal_and_nutrient_cycling"
+  L6_QuantumPhysics: "avian_cryptochrome_radical_pair_and_mitochondrial_electron_transport"

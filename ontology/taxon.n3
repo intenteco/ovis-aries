@@ -1,0 +1,41 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/ovis-aries>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Ovis aries Linnaeus, 1758" ;
+    dwc:vernacularName "Domestic Sheep (Pasture Merino-Cross)" ;
+    dwc:family "Bovidae" ;
+    dwc:order "Artiodactyla" ;
+    dwc:taxonConceptID <https://bie.ala.org.au/search?q=Ovis+aries> ;
+    ecopunk:gbifUsageKey "2441110"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "0"^^xsd:integer ;
+    ecopunk:domesticationStatus "domesticated_livestock" ;
+    ecopunk:progenitorTaxon "Ovis gmelini (Asiatic Mouflon)" ;
+    ecopunk:compatibleEnclosure <https://qualia.poiesis.org/entities/small-livestock-shelter> ;
+    ecopunk:adultHeightM "0.86"^^xsd:double ;
+    ecopunk:adultLengthM "1.28"^^xsd:double ;
+    ecopunk:adultMassKg "68.0"^^xsd:double ;
+    ecopunk:coreBodyTempC "39.1"^^xsd:double ;
+    ecopunk:basalMetabolicRateW "74.0"^^xsd:double ;
+    prov:wasDerivedFrom <https://bie.ala.org.au/search?q=Ovis+aries> .
+
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/rytidosperma-caespitosum> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/microlaena-stipoides> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/lolium-perenne> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/trifolium-repens> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/plantago-lanceolata> .
+<https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/atriplex-nummularia> .
+
+
+{
+    ?animal ecopunk:taxon <https://ecopunk.org/entity/taxa/ovis-aries> ;
+            ecopunk:grazesTarget ?plant .
+    ?plant ecopunk:taxon ?plantTaxon .
+    <https://ecopunk.org/entity/taxa/ovis-aries> ecopunk:canGrazeTaxon ?plantTaxon .
+} => {
+    ?animal ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/ovis-aries#morph_fleeced_to_shorn> .
+    ?plant ecopunk:receivesDefoliationImpulse "0.18"^^xsd:double .
+} .
