@@ -1,8 +1,8 @@
-@prefix qualia: <https://qualiadb.org/ontology/> .
-@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix qualia: <https://ns.civics.au/qualiadb/ontology/> .
+@prefix ecopunk: <https://ns.civics.au/ecopunk/ontology/biosphere#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://ecopunk.org/entity/taxa/ovis-aries>
+<https://ns.civics.au/ecopunk/entity/taxa/ovis-aries>
     a ecopunk:TaxonEmbodiment ;
     dct:title "Ovis aries Linnaeus, 1758 (Domestic Sheep (Pasture Merino-Cross))" ;
     dct:creator "Timothy Charles Holborn" ;

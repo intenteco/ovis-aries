@@ -32,7 +32,7 @@ pure fn on_tick(speed_ms: f64, time_s: f64, foraging_active: f64, vocalizing: f6
 
 pure fn summarize_observation(satiety_01: f64, hydration_01: f64, social_flock_count: f64) {
     return {
-        taxon_iri: "https://ecopunk.org/entity/taxa/ovis-aries",
+        taxon_iri: "https://ns.civics.au/ecopunk/entity/taxa/ovis-aries",
         domestication_status: "domesticated_livestock",
         satiety_01: satiety_01,
         hydration_01: hydration_01,
@@ -41,3 +41,9 @@ pure fn summarize_observation(satiety_01: f64, hydration_01: f64, social_flock_c
 }
 
 let sample = on_tick(1.2, 0.8, 1.0, 0.0);
+
+let host_dispatch = capability.invoke("biosphere.fauna.step_kinematics", {
+    entity_iri: "https://ns.civics.au/entity/taxa/ovis-aries",
+    asset_class: "fauna",
+    state: sample
+});

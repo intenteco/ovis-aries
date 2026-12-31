@@ -1,11 +1,11 @@
 ---
 "@context":
-  "@vocab": "https://qualiadb.org/schema/q42#"
-  ecopunk: "https://ecopunk.org/ontology/biosphere#"
+  "@vocab": "https://ns.civics.au/qualiadb/schema/q42#"
+  ecopunk: "https://ns.civics.au/ecopunk/ontology/biosphere#"
   dwc: "http://rs.tdwg.org/dwc/terms/"
   uberon: "http://purl.obolibrary.org/obo/UBERON_"
   dct: "http://purl.org/dc/terms/"
-"@id": "https://ecopunk.org/entity/taxa/ovis-aries"
+"@id": "https://ns.civics.au/ecopunk/entity/taxa/ovis-aries"
 "@type":
   - "HypermediaAssetManifest"
   - "SpeciesEmbodiment"
@@ -24,7 +24,7 @@ fiction: false
 quality_profile: "production16"
 export_ai_tools: true
 dct:creator: "Timothy Charles Holborn"
-dct:license: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+dct:license: "CC-BY-NC-ND-4.0"
 biodiversity_identifiers:
   scientific_name: "Ovis aries Linnaeus, 1758"
   family: "Bovidae"
@@ -83,3 +83,18 @@ maturity_tier: "M0"
 provenance:
   was_derived_from: "urn:sha256:978c164fe9e9860abb13e2b3a650db075187a212b2ce22bd003fd9c656a704d5"
   pre_upgrade_sha256: "978c164fe9e9860abb13e2b3a650db075187a212b2ce22bd003fd9c656a704d5"
+
+spatial_boundaries:
+  aabb_min_m: [-0.2265, -0.008, -0.5347]
+  aabb_max_m: [0.2265, 0.8457, 0.7025]
+  coordinate_frame: "right_handed_y_up_meters"
+
+multi_scale_layers:
+  - "L0Continuum"
+  - "L1RigidArticulatedPgaXpbd"
+  - "L2SoftBodyFluid"
+  - "L3MolecularChemical"
+  - "L4CellularBiological"
+  - "L5EcologicalGeomorphic"
+  - "L6QuantumPhysics"
+human_review_status: "PENDING_HUMAN_REVIEW"
