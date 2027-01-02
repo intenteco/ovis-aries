@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 292096,
-    "path": "\\\\?\\C:\\github\\eco-intent\\ovis-aries\\dist\\ovis-aries-pbr.10d",
+    "path": "ovis-aries/dist/ovis-aries-pbr.10d",
     "sha256": "f8bd86c110a5b86fdc393cb69eb72f3dfd2f01f373b338388cb7599142f19be4"
   },
   "textures": {
     "asset_key": "outputs/ovis-aries-pbr.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\eco-intent\\ovis-aries\\dist\\ovis-aries.hmc",
+    "hmc_path": "ovis-aries/dist/ovis-aries.hmc",
     "hmc_sha256": "cc63f6f1b5642d86531e8544f086fc4a0bc64b8ce07582b987ff82ed06fe71df",
     "requested": 0,
     "resident": 0
